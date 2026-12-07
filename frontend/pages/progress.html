@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>আমার অগ্রগতি — HSC শিখন সহায়ক</title>
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+  </head>
+  <body>
+    <header id="navbar-mount"></header>
+
+    <main class="page-main">
+      <div class="container stack-list">
+        <div class="section-header">
+          <h1>আমার শেখার অগ্রগতি</h1>
+          <a class="btn btn-secondary btn-sm" href="./dashboard.html">&larr; ড্যাশবোর্ড</a>
+        </div>
+
+        <div id="progress-alert"></div>
+
+        <section class="grid-3" aria-label="সামগ্রিক পরিসংখ্যান">
+          <div class="stat-card">
+            <div id="stat-attempted" class="stat-value">০</div>
+            <div class="stat-label">মোট অনুশীলিত প্রশ্ন</div>
+          </div>
+          <div class="stat-card">
+            <div id="stat-correct" class="stat-value">০</div>
+            <div class="stat-label">সঠিক উত্তর</div>
+          </div>
+          <div class="stat-card">
+            <div id="stat-accuracy" class="stat-value">০%</div>
+            <div class="stat-label">গড় সঠিকতার হার</div>
+          </div>
+        </section>
+
+        <section id="suggested-card" class="card" hidden>
+          <div class="section-header" style="margin-bottom: 0;">
+            <div>
+              <h2>পরবর্তী প্রস্তাবিত টপিক</h2>
+              <p id="suggested-title" class="form-hint" style="margin-bottom: 0;"></p>
+            </div>
+            <a id="suggested-link" class="btn btn-primary btn-sm" href="#">অনুশীলন শুরু করুন</a>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>টপিকভিত্তিক দক্ষতা</h2>
+          <div id="topics-mastery-list" class="stack-list"></div>
+        </section>
+
+        <section class="card">
+          <h2>সাম্প্রতিক অনুশীলন</h2>
+          <div id="recent-activity-wrap" class="data-table-wrap"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">HSC বাংলা অ্যাডাপ্টিভ লার্নিং প্ল্যাটফর্ম</div>
+    </footer>
+
+    <script type="module" src="../js/pages/progress.page.js"></script>
+  </body>
+</html>

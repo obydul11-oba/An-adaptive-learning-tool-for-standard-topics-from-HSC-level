@@ -1,0 +1,49 @@
+:root {
+  /* Palette */
+  --color-bg: #f6f8fb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eef2f7;
+  --color-text: #162032;
+  --color-text-muted: #526178;
+  --color-border: #d8e0ec;
+
+  --color-primary: #0f766e;
+  --color-primary-hover: #0d5e58;
+  --color-primary-soft: #e6f4f1;
+
+  --color-accent: #1d4ed8;
+  --color-success: #15803d;
+  --color-success-soft: #dcfce7;
+  --color-warning: #b45309;
+  --color-warning-soft: #fef3c7;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fee2e2;
+
+  /* Positive practice tiers */
+  --tier-core-bg: #dcfce7;
+  --tier-core-text: #166534;
+  --tier-standard-bg: #dbeafe;
+  --tier-standard-text: #1e40af;
+  --tier-advanced-bg: #f3e8ff;
+  --tier-advanced-text: #6b21a8;
+
+  /* Typography */
+  --font-sans: "Noto Sans Bengali", "Hind Siliguri", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+
+  /* Spacing & Layout */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --max-width: 1120px;
+}

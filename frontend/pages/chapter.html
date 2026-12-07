@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>অধ্যায় বিশ্লেষণ — HSC শিখন সহায়ক</title>
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+  </head>
+  <body>
+    <header id="navbar-mount"></header>
+
+    <main class="page-main">
+      <div class="container stack-list">
+        <nav aria-label="পজিশন">
+          <a href="./dashboard.html">&larr; ড্যাশবোর্ডে ফিরে যান</a>
+        </nav>
+
+        <div id="chapter-alert"></div>
+
+        <section class="card" id="chapter-summary-card">
+          <div class="section-header">
+            <div>
+              <h1 id="chapter-title">অধ্যায় লোড হচ্ছে...</h1>
+              <p id="chapter-meta" class="form-hint"></p>
+            </div>
+            <div id="chapter-totals" class="doc-meta"></div>
+          </div>
+          <p id="chapter-overview"></p>
+          <div id="unreadable-warning" class="alert alert-info" hidden></div>
+        </section>
+
+        <section class="card">
+          <h2>প্রস্তাবিত শেখার ক্রম</h2>
+          <p class="form-hint">পূর্বশর্ত অনুযায়ী নিচের ক্রমে টপিকগুলো অধ্যয়ন করুন:</p>
+          <div id="recommended-path" class="chip-list"></div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2>মৌলিক ধারণা (Foundational Concepts)</h2>
+            <span class="badge badge-core">CORE</span>
+          </div>
+          <div id="tier-core-list" class="topic-grid"></div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2>নিয়মিত অনুশীলন (Standard Practice)</h2>
+            <span class="badge badge-standard">STANDARD</span>
+          </div>
+          <div id="tier-standard-list" class="topic-grid"></div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2>উচ্চতর অনুশীলন (Advanced Practice)</h2>
+            <span class="badge badge-advanced">ADVANCED</span>
+          </div>
+          <div id="tier-advanced-list" class="topic-grid"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">HSC বাংলা অ্যাডাপ্টিভ লার্নিং প্ল্যাটফর্ম</div>
+    </footer>
+
+    <script type="module" src="../js/pages/chapter.page.js"></script>
+  </body>
+</html>

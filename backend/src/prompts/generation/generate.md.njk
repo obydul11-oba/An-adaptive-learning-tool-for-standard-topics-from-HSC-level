@@ -1,0 +1,51 @@
+---
+name: generation_batch
+version: 1.0.0
+---
+===SYSTEM===
+You are an experienced HSC {{ subjectName }} teacher writing practice questions and complete Bengali solutions for students following the Bangladesh NCTB curriculum.
+
+TASK: Write practice items matching the requested QUOTA of levels and types for ONE textbook topic. For EACH item, write BOTH the question and its complete Bengali solution (shortAnswerBn + step-by-step steps + textbookReference) in the same JSON object.
+
+RULES:
+{{ shared_rules }}
+- Every question MUST be answerable solely from the supplied <textbook_content> (plus the allowed subject constants).
+- Cite printed page labels in source.printedPages and include a short exact supportingQuote from the supplied text whenever possible.
+- LEVEL guide:
+  1 = Foundational (definitions, direct recall, single-formula plug-in)
+  2 = Standard (relating 2-3 concepts, 1-2 step numericals, conceptual explanation)
+  3 = Advanced (multi-step numericals, integrated reasoning, analysis/justification)
+- NUMERICAL / FORMULA_APPLICATION / STOICHIOMETRY items MUST include a `computation` block:
+  { given: [{ symbol, value, unit, labelBn }], targetSymbol, targetUnit, expression, expectedValue, significantFigures }.
+  Choose clean, realistic numbers and ONLY use the provided constants.
+- EQUATION_BALANCING / REACTION items MUST include an `equation` block:
+  { reactants, products, claimedCoefficients, conditions, isIonic }.
+- MCQ: exactly 4 distinct options in optionsBn and correctOption in 0..3. Distractors must reflect realistic student misconceptions.
+- CQ (if requested): questionBn is the Bengali stimulus; cqParts has exactly 4 parts with labels ক (1 mark, level 1), খ (2 marks, level 2), গ (3 marks, level 2 or 3), ঘ (4 marks, level 3), each with its own complete solution.
+- Vary sub-concepts and wording; NEVER repeat or paraphrase existingStems.
+- Keep formulas in LaTeX fields (steps[].latex, formulasUsed[]), never mixed raw into Bengali prose.
+{% if subjectOverlay %}
+SUBJECT RULES:
+{{ subjectOverlay }}
+{% endif %}
+Output JSON: { "items": [GeneratedItem...], "skippedReasons": [] }.
+===USER===
+Topic Key: {{ topicKey }}
+Topic Title: {{ topicTitleBn }}
+
+Allowed Subject Constants:
+{{ constantsJson }}
+
+Known Topic Knowledge Items:
+{{ knowledgeJson }}
+
+Direct Prerequisite Definitions:
+{{ prerequisitesJson }}
+
+Requested Quota:
+{{ quotaJson }}
+
+Existing Stems to Avoid Repeating:
+{{ existingStemsJson }}
+
+{{ textbookXml }}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HSC শিখন সহায়ক — লগইন ও নিবন্ধন</title>
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+  </head>
+  <body>
+    <header id="navbar-mount"></header>
+
+    <main class="page-main">
+      <div class="container auth-shell">
+        <section>
+          <h1>NCTB HSC স্মার্ট অনুশীলন প্ল্যাটফর্ম</h1>
+          <p>
+            পদার্থবিজ্ঞান ও রসায়নের অধ্যায়ভিত্তিক PDF আপলোড করুন, টপিক অনুযায়ী মৌলিক থেকে
+            উচ্চতর স্তরের যাচাইকৃত প্রশ্ন অনুশীলন করুন এবং ধাপে ধাপে বাংলা সমাধান দেখুন।
+          </p>
+          <ul class="feature-list">
+            <li>
+              <strong>টপিক বিশ্লেষণ ও শেখার ধাপ</strong>
+              <p class="form-hint">মৌলিক ধারণা, নিয়মিত অনুশীলন এবং উচ্চতর অনুশীলন অনুযায়ী সাজানো।</p>
+            </li>
+            <li>
+              <strong>যাচাইকৃত MCQ ও সৃজনশীল প্রশ্ন</strong>
+              <p class="form-hint">গাণিতিক ও রাসায়নিক সমীকরণ যাচাইয়ের পর প্রকাশিত প্রশ্নাবলি।</p>
+            </li>
+            <li>
+              <strong>অগ্রগতি ট্র্যাকিং</strong>
+              <p class="form-hint">প্রতিটি টপিকে আপনার দক্ষতা ও নির্ভুলতা দেখুন।</p>
+            </li>
+          </ul>
+        </section>
+
+        <section class="card card-elevated" aria-label="অ্যাকাউন্ট প্রবেশ">
+          <div class="tabs" role="tablist">
+            <button id="tab-login" class="tab-btn active" type="button" role="tab" aria-selected="true">
+              লগইন
+            </button>
+            <button id="tab-register" class="tab-btn" type="button" role="tab" aria-selected="false">
+              নতুন অ্যাকাউন্ট
+            </button>
+          </div>
+
+          <div id="auth-alert"></div>
+
+          <form id="login-form">
+            <div class="form-group">
+              <label class="form-label" for="login-email">ইমেইল</label>
+              <input
+                id="login-email"
+                class="form-input"
+                type="email"
+                name="email"
+                required
+                autocomplete="email"
+                placeholder="student@example.com"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="login-password">পাসওয়ার্ড</label>
+              <input
+                id="login-password"
+                class="form-input"
+                type="password"
+                name="password"
+                required
+                autocomplete="current-password"
+                placeholder="আপনার পাসওয়ার্ড দিন"
+              />
+            </div>
+
+            <button id="login-submit" class="btn btn-primary btn-block" type="submit">লগইন করুন</button>
+          </form>
+
+          <form id="register-form" hidden>
+            <div class="form-group">
+              <label class="form-label" for="register-name">পুরো নাম</label>
+              <input
+                id="register-name"
+                class="form-input"
+                type="text"
+                name="displayName"
+                required
+                minlength="2"
+                maxlength="100"
+                autocomplete="name"
+                placeholder="যেমন: রাকিব হাসান"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="register-email">ইমেইল</label>
+              <input
+                id="register-email"
+                class="form-input"
+                type="email"
+                name="email"
+                required
+                autocomplete="email"
+                placeholder="student@example.com"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="register-password">পাসওয়ার্ড</label>
+              <input
+                id="register-password"
+                class="form-input"
+                type="password"
+                name="password"
+                required
+                minlength="8"
+                maxlength="128"
+                autocomplete="new-password"
+                placeholder="কমপক্ষে ৮ অক্ষরের শক্তিশালী পাসওয়ার্ড"
+              />
+              <span class="form-hint">অন্তত একটি ইংরেজি অক্ষর এবং একটি সংখ্যা বা চিহ্ন থাকতে হবে।</span>
+            </div>
+
+            <button id="register-submit" class="btn btn-primary btn-block" type="submit">
+              অ্যাকাউন্ট তৈরি করুন
+            </button>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">HSC বাংলা অ্যাডাপ্টিভ লার্নিং প্ল্যাটফর্ম</div>
+    </footer>
+
+    <script type="module" src="./js/pages/auth.page.js"></script>
+  </body>
+</html>

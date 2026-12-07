@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ড্যাশবোর্ড — HSC শিখন সহায়ক</title>
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+  </head>
+  <body>
+    <header id="navbar-mount"></header>
+
+    <main class="page-main">
+      <div class="container stack-list">
+        <section class="card">
+          <div class="section-header">
+            <div>
+              <h1 id="welcome-heading">ড্যাশবোর্ড</h1>
+              <p id="dashboard-subtitle" class="form-hint">লোড হচ্ছে...</p>
+            </div>
+            <a class="btn btn-secondary" href="./progress.html">আমার অগ্রগতি দেখুন</a>
+          </div>
+          <div id="dashboard-alert"></div>
+        </section>
+
+        <div class="grid-2">
+          <section class="card" aria-label="PDF আপলোড">
+            <h2>নতুন অধ্যায় আপলোড করুন</h2>
+            <p class="form-hint">NCTB HSC পদার্থবিজ্ঞান বা রসায়নের এক অধ্যায় (সর্বোচ্চ ৩০ MB, ৮০ পৃষ্ঠা) আপলোড করুন।</p>
+
+            <form id="upload-form">
+              <div class="form-group">
+                <label class="form-label" for="subject-select">বিষয়</label>
+                <select id="subject-select" class="form-select" name="subjectCode" required>
+                  <option value="">বিষয় লোড হচ্ছে...</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="doc-title">অধ্যায়ের নাম (ঐচ্ছিক)</label>
+                <input
+                  id="doc-title"
+                  class="form-input"
+                  type="text"
+                  name="title"
+                  maxlength="200"
+                  placeholder="যেমন: অধ্যায় ২ — ভেক্টর"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="pdf-file">PDF ফাইল</label>
+                <input
+                  id="pdf-file"
+                  class="form-input"
+                  type="file"
+                  name="file"
+                  accept="application/pdf,.pdf"
+                  required
+                />
+              </div>
+
+              <button id="upload-submit" class="btn btn-primary btn-block" type="submit">
+                আপলোড ও বিশ্লেষণ শুরু করুন
+              </button>
+            </form>
+          </section>
+
+          <section class="card" aria-label="চলমান প্রক্রিয়াকরণ">
+            <h2>প্রক্রিয়াকরণের অবস্থা</h2>
+            <div id="active-job-idle" class="empty-state">
+              কোনো নতুন অধ্যায় আপলোড করলে বা রিট্রাই করলে এখানে লাইভ অগ্রগতি দেখা যাবে।
+            </div>
+
+            <div id="active-job-panel" class="stack-list" hidden>
+              <div class="section-header" style="margin-bottom: 0;">
+                <strong id="job-stage-label">প্রক্রিয়াকরণ চলছে</strong>
+                <span id="job-status-badge" class="badge badge-status-active">সারিবদ্ধ</span>
+              </div>
+
+              <div class="progress-track" aria-label="কাজের অগ্রগতি">
+                <div id="job-progress-bar" class="progress-fill" style="width: 0%;"></div>
+              </div>
+
+              <p id="job-message-bn" class="form-hint"></p>
+              <p id="job-topics-meta" class="form-hint"></p>
+            </div>
+          </section>
+        </div>
+
+        <section class="card" aria-label="আমার ডকুমেন্টসমূহ">
+          <div class="section-header">
+            <h2>আমার ডকুমেন্টসমূহ</h2>
+            <button id="refresh-docs-btn" class="btn btn-secondary btn-sm" type="button">
+              রিফ্রেশ করুন
+            </button>
+          </div>
+
+          <div id="documents-list" class="stack-list"></div>
+
+          <div style="margin-top: var(--space-4); text-align: center;">
+            <button id="load-more-btn" class="btn btn-secondary" type="button" hidden>
+              আরও দেখুন
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">HSC বাংলা অ্যাডাপ্টিভ লার্নিং প্ল্যাটফর্ম</div>
+    </footer>
+
+    <script type="module" src="../js/pages/dashboard.page.js"></script>
+  </body>
+</html>

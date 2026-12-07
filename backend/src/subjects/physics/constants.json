@@ -1,0 +1,42 @@
+{
+  "constants": {
+    "g": { "value": 9.8, "unit": "m/s^2", "description": "Standard gravitational acceleration (NCTB)" },
+    "c": { "value": 300000000, "unit": "m/s", "description": "Speed of light in vacuum" },
+    "G": { "value": 6.673e-11, "unit": "N*m^2/kg^2", "description": "Universal gravitational constant" },
+    "h": { "value": 6.626e-34, "unit": "J*s", "description": "Planck constant" },
+    "k_B": { "value": 1.38e-23, "unit": "J/K", "description": "Boltzmann constant" },
+    "R": { "value": 8.314, "unit": "J/(mol*K)", "description": "Universal gas constant" },
+    "N_A": { "value": 6.022e23, "unit": "1/mol", "description": "Avogadro number" },
+    "e_charge": { "value": 1.6e-19, "unit": "C", "description": "Elementary charge" },
+    "m_e": { "value": 9.11e-31, "unit": "kg", "description": "Electron mass" }
+  },
+  "unitAliases": {
+    "m/s²": "m/s^2",
+    "ms^-2": "m/s^2",
+    "m s^-2": "m/s^2",
+    "ms^-1": "m/s",
+    "m s^-1": "m/s",
+    "km/h": "km/h",
+    "N·m": "N*m",
+    "kg·m/s": "kg*m/s",
+    "kg m/s": "kg*m/s",
+    "kg·m/s²": "kg*m/s^2",
+    "Ω": "ohm",
+    "°C": "degC",
+    "মি": "m",
+    "মিটার": "m",
+    "সে": "s",
+    "সেকেন্ড": "s",
+    "কেজি": "kg",
+    "কিলোগ্রাম": "kg",
+    "নিউটন": "N",
+    "জুল": "J",
+    "ওয়াট": "W",
+    "ভোল্ট": "V",
+    "অ্যাম্পিয়ার": "A",
+    "ওহম": "ohm",
+    "মোল": "mol",
+    "লিটার": "L",
+    "মোল/লিটার": "mol/L"
+  }
+}

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>অ্যাডমিন রিভিউ ও অডিট — HSC শিখন সহায়ক</title>
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+  </head>
+  <body>
+    <header id="navbar-mount"></header>
+
+    <main class="page-main">
+      <div class="container stack-list">
+        <div class="section-header">
+          <h1>অ্যাডমিন রিভিউ কিউ ও খরচ অডিট</h1>
+          <a class="btn btn-secondary btn-sm" href="./dashboard.html">&larr; ড্যাশবোর্ড</a>
+        </div>
+
+        <div id="admin-alert"></div>
+
+        <section class="card" aria-label="প্রশ্ন পর্যালোচনা কিউ">
+          <div class="section-header">
+            <h2>প্রশ্ন পর্যালোচনা কিউ</h2>
+            <div class="filter-bar">
+              <div>
+                <label class="form-label" for="queue-status">স্ট্যাটাস</label>
+                <select id="queue-status" class="form-select">
+                  <option value="NEEDS_REVIEW">NEEDS_REVIEW</option>
+                  <option value="VERIFIED">VERIFIED</option>
+                  <option value="REJECTED">REJECTED</option>
+                  <option value="SUPERSEDED">SUPERSEDED</option>
+                </select>
+              </div>
+              <button id="refresh-queue-btn" class="btn btn-secondary btn-sm" type="button">
+                রিফ্রেশ
+              </button>
+            </div>
+          </div>
+
+          <div id="review-queue-list" class="stack-list"></div>
+
+          <div style="margin-top: var(--space-4); text-align: center;">
+            <button id="load-more-queue" class="btn btn-secondary" type="button" hidden>
+              আরও দেখুন
+            </button>
+          </div>
+        </section>
+
+        <section class="card" aria-label="ডকুমেন্ট LLM খরচ অডিট">
+          <h2>ডকুমেন্ট LLM খরচ ও রান অডিট</h2>
+          <form id="runs-audit-form" class="filter-bar" style="margin-bottom: var(--space-4);">
+            <div style="flex: 1; min-width: 240px;">
+              <label class="form-label" for="audit-doc-id">Document ID (২৪ অক্ষর)</label>
+              <input
+                id="audit-doc-id"
+                class="form-input"
+                type="text"
+                required
+                placeholder="যেমন: 675..."
+              />
+            </div>
+            <button class="btn btn-primary" type="submit">অডিট দেখুন</button>
+          </form>
+
+          <div id="runs-summary" class="grid-3" style="margin-bottom: var(--space-4);" hidden></div>
+          <div id="runs-table-wrap" class="data-table-wrap"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">HSC বাংলা অ্যাডাপ্টিভ লার্নিং প্ল্যাটফর্ম</div>
+    </footer>
+
+    <script type="module" src="../js/pages/admin.page.js"></script>
+  </body>
+</html>

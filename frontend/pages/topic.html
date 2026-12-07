@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>টপিক অধ্যয়ন ও অনুশীলন — HSC শিখন সহায়ক</title>
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/components.css" />
+  </head>
+  <body>
+    <header id="navbar-mount"></header>
+
+    <main class="page-main">
+      <div class="container stack-list">
+        <nav class="doc-meta" aria-label="নেভিগেশন">
+          <a href="./dashboard.html">&larr; ড্যাশবোর্ড</a>
+          <a id="back-to-chapter" href="./dashboard.html" hidden>&larr; অধ্যায়ে ফিরে যান</a>
+        </nav>
+
+        <div id="topic-alert"></div>
+
+        <section class="card">
+          <div class="section-header">
+            <div>
+              <h1 id="topic-title">টপিক লোড হচ্ছে...</h1>
+              <div id="topic-badges" class="chip-list"></div>
+            </div>
+            <div id="topic-page-meta" class="form-hint"></div>
+          </div>
+          <p id="topic-summary"></p>
+
+          <div id="prereq-section" hidden>
+            <strong>পূর্বশর্ত টপিকসমূহ:</strong>
+            <div id="prereq-list" class="chip-list" style="margin-top: var(--space-2);"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>মূল ধারণা, সূত্র ও বিক্রিয়া</h2>
+          <div id="concepts-list" class="stack-list"></div>
+        </section>
+
+        <section class="card">
+          <div class="section-header">
+            <h2>অনুশীলন প্রশ্নাবলি (যাচাইকৃত)</h2>
+            <div class="filter-bar">
+              <div>
+                <label class="form-label" for="filter-tier">অনুশীলন স্তর</label>
+                <select id="filter-tier" class="form-select">
+                  <option value="">সব স্তর</option>
+                  <option value="CORE">মৌলিক ধারণা (CORE)</option>
+                  <option value="STANDARD">নিয়মিত অনুশীলন (STANDARD)</option>
+                  <option value="ADVANCED">উচ্চতর অনুশীলন (ADVANCED)</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="filter-type">প্রশ্নের ধরন</label>
+                <select id="filter-type" class="form-select">
+                  <option value="">সব ধরন</option>
+                  <option value="MCQ">MCQ</option>
+                  <option value="CQ">সৃজনশীল (CQ)</option>
+                  <option value="NUMERICAL">গাণিতিক সমস্যা</option>
+                  <option value="FORMULA_APPLICATION">সূত্র প্রয়োগ</option>
+                  <option value="SHORT">সংক্ষিপ্ত</option>
+                  <option value="DEFINITION">সংজ্ঞা</option>
+                  <option value="CONCEPTUAL">অনুধাবনমূলক</option>
+                  <option value="REACTION">রাসায়নিক বিক্রিয়া</option>
+                  <option value="EQUATION_BALANCING">সমীকরণ সমতাকরণ</option>
+                  <option value="STOICHIOMETRY">স্টয়কিওমেট্রি</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div id="questions-list" class="stack-list"></div>
+
+          <div style="margin-top: var(--space-4); text-align: center;">
+            <button id="load-more-questions" class="btn btn-secondary" type="button" hidden>
+              আরও প্রশ্ন দেখুন
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">HSC বাংলা অ্যাডাপ্টিভ লার্নিং প্ল্যাটফর্ম</div>
+    </footer>
+
+    <script type="module" src="../js/pages/topic.page.js"></script>
+  </body>
+</html>
