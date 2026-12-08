@@ -3,12 +3,19 @@ import { env } from "../config/env.js";
 import { Errors } from "../core/errors.js";
 import { authService } from "../services/auth.service.js";
 
+function refreshCookieOptions() {
+  const isProd = env.NODE_ENV === "production";
+  return {
+    httpOnly: true,
+    secure: isProd,
+    sameSite: (isProd ? "none" : "lax") as "none" | "lax",
+    path: "/api/v1/auth",
+  };
+}
+
 function setRefreshCookie(res: Response, refreshToken: string): void {
   res.cookie("refresh_token", refreshToken, {
-    httpOnly: true,
-    secure: env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/api/v1/auth",
+    ...refreshCookieOptions(),
     maxAge: 7 * 24 * 60 * 60 * 1000,
   });
 }
@@ -42,7 +49,7 @@ export const authController = {
     if (req.user) {
       await authService.logout(req.user.id);
     }
-    res.clearCookie("refresh_token", { path: "/api/v1/auth" });
+    res.clearCookie("refresh_token", refreshCookieOptions());
     res.status(200).json({ ok: true });
   },
 

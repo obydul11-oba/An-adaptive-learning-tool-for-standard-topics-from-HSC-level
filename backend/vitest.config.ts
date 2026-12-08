@@ -6,5 +6,9 @@ export default defineConfig({
     testTimeout: 60000,
     hookTimeout: 60000,
     include: ["tests/**/*.test.ts"],
+    env: {
+      NODE_ENV: "test",
+      GEMINI_API_KEY: "",
+    },
   },
 });

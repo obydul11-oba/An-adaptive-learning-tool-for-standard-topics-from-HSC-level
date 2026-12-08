@@ -5,11 +5,13 @@
   "type": "module",
   "main": "dist/src/server.js",
   "scripts": {
+    "dev": "tsx scripts/devAll.ts",
     "dev:api": "tsx watch src/server.ts",
     "dev:worker": "tsx watch src/worker.ts",
     "build": "rm -rf dist && tsc && cp src/services/pdfValidatorRunner.mjs dist/src/services/pdfValidatorRunner.mjs && cp -r src/prompts dist/src/prompts && cp src/subjects/physics/constants.json dist/src/subjects/physics/constants.json && cp src/subjects/chemistry/atomicMasses.json dist/src/subjects/chemistry/atomicMasses.json",
     "start:api": "node dist/src/server.js",
     "start:worker": "node dist/src/worker.js",
+    "start:all": "node dist/src/startAll.js",
     "seed:subjects": "tsx scripts/seedSubjects.ts",
     "seed:admin": "tsx scripts/seedAdmin.ts",
     "purge:docs": "tsx scripts/purgeDeletedDocs.ts",

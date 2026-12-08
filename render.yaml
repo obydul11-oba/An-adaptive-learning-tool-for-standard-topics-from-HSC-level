@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: bengali-learning-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    dockerCommand: node dist/src/startAll.js
+    healthCheckPath: /api/v1/healthz
+    plan: free
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "10000"
+      - key: TRUST_PROXY
+        value: "1"
+      - key: STORAGE_DIR
+        value: /srv/storage
+      - key: AUTO_SEED_SUBJECTS
+        value: "true"
+      - key: CORS_ORIGINS
+        value: https://*.vercel.app,http://localhost:3000,http://localhost:5173
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: MONGO_URI
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+    # If you upgrade to a paid Render plan, uncomment below so raw PDFs persist across deploys:
+    # disk:
+    #   name: storage
+    #   mountPath: /srv/storage
+    #   sizeGB: 5

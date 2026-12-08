@@ -7,7 +7,7 @@ import { MongoMemoryReplSet } from "mongodb-memory-server";
 import { Types } from "mongoose";
 import request from "supertest";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { createApp } from "../../src/app.js";
+import { createApp, isAllowedCorsOrigin } from "../../src/app.js";
 import { connectDb, disconnectDb } from "../../src/config/db.js";
 import { env, loadEnv } from "../../src/config/env.js";
 import { DocumentModel } from "../../src/models/document.model.js";
@@ -219,5 +219,60 @@ describe("Production Readiness: Env Guardrails, Admin Seed, Purge & Compiled dis
       workerProc.on("close", resolve);
     });
     expect(workerExit).toBe(0);
+  });
+
+  it("supports wildcard Vercel CORS origins and boots combined dist/src/startAll.js cleanly", async () => {
+    expect(
+      isAllowedCorsOrigin("https://hsc-app-git-main.vercel.app", "https://*.vercel.app")
+    ).toBe(true);
+    expect(isAllowedCorsOrigin("https://evil.example.com", "https://*.vercel.app")).toBe(false);
+
+    const startAllEntry = path.resolve(process.cwd(), "dist/src/startAll.js");
+    expect(fsSync.existsSync(startAllEntry)).toBe(true);
+
+    const port = await getFreePort();
+    const prodEnv = {
+      ...process.env,
+      NODE_ENV: "production",
+      PORT: String(port),
+      MONGO_URI: replSet.getUri(),
+      STORAGE_DIR: testStorageDir,
+      JWT_ACCESS_SECRET: "prod-access-secret-with-more-than-32-chars-ok!",
+      JWT_REFRESH_SECRET: "prod-refresh-secret-with-more-than-32-chars-ok!",
+      CORS_ORIGINS: "https://*.vercel.app,http://localhost:3000",
+      AUTO_SEED_SUBJECTS: "true",
+      GEMINI_API_KEY: "",
+    };
+
+    const combinedProc = spawn(process.execPath, [startAllEntry], {
+      env: prodEnv,
+      stdio: ["ignore", "pipe", "pipe"],
+    });
+
+    let stderr = "";
+    combinedProc.stderr.on("data", (d: Buffer) => {
+      stderr += d.toString("utf8");
+    });
+
+    try {
+      const healthRes = await waitForHealth(`http://127.0.0.1:${port}/api/v1/healthz`, 12000);
+      expect(healthRes.status).toBe(200);
+
+      const corsRes = await fetch(`http://127.0.0.1:${port}/`, {
+        headers: { Origin: "https://my-hsc-frontend.vercel.app" },
+      });
+      expect(corsRes.status).toBe(200);
+      expect(corsRes.headers.get("access-control-allow-origin")).toBe(
+        "https://my-hsc-frontend.vercel.app"
+      );
+
+      const exitCode = await new Promise<number | null>((resolve) => {
+        combinedProc.on("close", resolve);
+        combinedProc.kill("SIGTERM");
+      });
+      expect(exitCode, `stderr: ${stderr}`).toBe(0);
+    } finally {
+      if (!combinedProc.killed) combinedProc.kill("SIGKILL");
+    }
   });
 });
